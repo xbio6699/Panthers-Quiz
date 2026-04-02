@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Panthers Quiz 🏒</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #000000, #ffd700);
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+.quiz-box {
+    background: white;
+    color: black;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 600px;
+    margin: auto;
+}
+button {
+    padding: 10px;
+    margin: 5px;
+    width: 80%;
+    cursor: pointer;
+}
+.message { margin-top: 15px; font-weight: bold; }
+.tries { font-size: 14px; margin-top: 10px; }
+</style>
+</head>
+
+<body>
+
+<h1>Nottingham Panthers Quiz 🏒</h1>
+<p>2025/26 Season Challenge 😎</p>
+
+<div class="quiz-box" id="quizBox">
+    <div id="question"></div>
+    <div id="options"></div>
+    <div class="tries" id="tries"></div>
+    <div class="message" id="msg"></div>
+</div>
+
+<script>
+const quiz = [
+{
+q: "What league do the Nottingham Panthers play in?",
+a: "eihl",
+options: ["NHL", "EIHL", "AHL", "KHL", "SHL", "DEL"],
+clue: "Top UK ice hockey league"
+},
+{
+q: "What colour are the Panthers' main team colours?",
+a: "black yellow white",
+options: ["Red Blue White", "Black Yellow White", "Green White", "Purple Gold", "Blue Yellow", "Black Red"],
+clue: "Think panther + gold"
+},
+{
+q: "Who won the 2025/26 Challenge Cup?",
+a: "panthers",
+options: ["Steelers", "Giants", "Panthers", "Devils", "Blaze", "Stars"],
+clue: "Your team 😏"
+},
+{
+q: "Who scored the overtime winner in the Challenge Cup final?",
+a: "henbrant",
+options: ["Alfaro", "Henbrant", "Grande", "Humble", "Carr", "Sheldon"],
+clue: "Swedish forward"
+},
+{
+q: "What position does Jason Grande play?",
+a: "goalie",
+options: ["Defender", "Forward", "Winger", "Centre", "Goalie", "Coach"],
+clue: "He stops shots"
+},
+{
+q: "What month did the 2025/26 season start?",
+a: "september",
+options: ["August", "September", "October", "July", "November", "December"],
+clue: "Start of hockey season"
+},
+{
+q: "How many goalies are listed on the Panthers roster?",
+a: "3",
+options: ["1", "2", "3", "4", "5", "6"],
+clue: "Grande + Sheldon + Carr"
+},
+{
+q: "Who is one Panthers captain?",
+a: "alfaro",
+options: ["Henbrant", "Grande", "Alfaro", "Carr", "Humble", "Sheldon"],
+clue: "Canadian forward"
+},
+{
+q: "Which team is based in Glasgow in the EIHL?",
+a: "glasgow clan",
+options: ["Belfast Giants", "Cardiff Devils", "Glasgow Clan", "Dundee Stars", "Fife Flyers", "Sheffield Steelers"],
+clue: "Scottish team from Glasgow"
+},
+{
+q: "Who was the person who injured Mitchell Fossier?",
+a: "hunt",
+options: ["Alfaro", "Henbrant", "Hunt", "Grande", "Carr", "Sheldon"],
+clue: "Surname starts with H"
+}
+];
+
+let current = 0;
+let attempts = 0;
+
+function load(){
+    if(current >= quiz.length){
+        document.getElementById("quizBox").innerHTML =
+        "<h2>🏆 Well done! You completed it! 🏆</h2>";
+        return;
+    }
+
+    attempts = 0;
+    document.getElementById("question").innerText = quiz[current].q;
+    document.getElementById("tries").innerText = "Attempts: 0";
+    document.getElementById("msg").innerText = "";
+
+    let optionsHTML = "";
+    quiz[current].options.forEach(opt => {
+        optionsHTML += `<button onclick="check('${opt.toLowerCase()}')">${opt}</button>`;
+    });
+
+    document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function check(choice){
+    let correct = quiz[current].a;
+    let msg = document.getElementById("msg");
+
+    if(choice.includes(correct)){
+        msg.style.color = "green";
+        msg.innerText = `Correct! 🎉 (${attempts+1} tries)`;
+        current++;
+        setTimeout(load,1500);
+    } else {
+        attempts++;
+        document.getElementById("tries").innerText = "Attempts: " + attempts;
+
+        if(attempts >= 2){
+            msg.style.color = "blue";
+            msg.innerText = "Answer: " + correct;
+            current++;
+            setTimeout(load,2000);
+        } else {
+            msg.style.color = "red";
+            msg.innerText = "Wrong! Hint: " + quiz[current].clue;
+        }
+    }
+}
+
+load();
+</script>
+
+</body>
+</html>
